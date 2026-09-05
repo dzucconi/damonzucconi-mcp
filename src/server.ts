@@ -4,6 +4,7 @@ import { registerArtworkTools } from "./tools/artworks";
 import { registerExhibitionTools } from "./tools/exhibitions";
 import { registerMiscTools } from "./tools/misc";
 import { registerTagTools } from "./tools/tags";
+import { registerUploadTools } from "./tools/uploads";
 
 export function createServer(env: Env): McpServer {
   const server = new McpServer({
@@ -16,6 +17,7 @@ export function createServer(env: Env): McpServer {
   registerArtworkTools(server, gql);
   registerExhibitionTools(server, gql);
   registerTagTools(server, gql);
+  registerUploadTools(server, gql);
   registerMiscTools(server, gql);
 
   return server;

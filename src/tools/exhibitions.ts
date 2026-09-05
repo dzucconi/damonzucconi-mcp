@@ -89,7 +89,8 @@ export function registerExhibitionTools(server: McpServer, gql: GraphQLClient): 
     "add_exhibition_entity",
     {
       title: "Add exhibition image",
-      description: "Add an image to an exhibition. The URL must already be hosted.",
+      description:
+        "Add an image to an exhibition. The URL must already be hosted. Use prepare_uploads, upload the file bytes to upload_url, then pass public_url with width and height.",
       inputSchema: z.object({
         id: z.string().describe("Exhibition id"),
         image: imageCreate,

@@ -13,6 +13,7 @@ import type {
   Kind,
   LinkAttributes,
   OrderableAction,
+  PresignedUrlAttributes,
   ProductionFileAttributes,
   State,
   TagAttributes,
@@ -138,8 +139,17 @@ export const tagCreateAttributes = z.object({
 
 export const tagUpdateAttributes = tagCreateAttributes;
 
+export const uploadRequest = z.object({
+  file_key: z
+    .string()
+    .describe("Unique object key in the bucket. Reusing a key replaces the existing object."),
+  file_type: z.string().describe("MIME type, e.g. image/jpeg"),
+}) satisfies z.ZodType<PresignedUrlAttributes, PresignedUrlAttributes>;
+
 export const imageCreate = z.object({
-  url: z.string().describe("Image URL (already hosted, typically S3)"),
+  url: z
+    .string()
+    .describe("Already-hosted image URL (public_url from prepare_uploads after a successful direct upload)"),
   title: z.string().optional(),
   description: z.string().optional(),
   width: z.number().int().optional(),

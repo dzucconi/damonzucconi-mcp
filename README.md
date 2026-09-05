@@ -129,9 +129,16 @@ MCP_URL=https://damonzucconi-mcp.damonzucconi.workers.dev npm run smoke
 
 ## GraphQL code generation
 
-Queries and mutations live in `src/graphql/`. `npm run codegen` introspects the live API and refreshes:
+Queries and mutations live in `src/graphql/`. `npm run codegen` introspects the GraphQL schema and refreshes:
 
 - `schema.graphql`
 - `src/generated/`
 
 Do not edit generated files. If codegen or type checking fails after an API change, update the `.graphql` operations or their Zod tool schemas before deploying.
+
+By default codegen reads `https://api.damonzucconi.com/graph`. Override that with a local schema file or endpoint when the production schema is behind:
+
+```bash
+GRAPHQL_SCHEMA=http://127.0.0.1:3000/graph npm run codegen
+GRAPHQL_SCHEMA=../damonzucconi-api/schema.graphql npm run codegen
+```

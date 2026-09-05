@@ -1,0 +1,10 @@
+query PrepareUploads($uploads: [PresignedUrlAttributes!]!) {
+  prepare_uploads(uploads: $uploads) {
+    file_key
+    upload_url
+    public_url
+    method
+    headers
+    expires_at
+  }
+}

@@ -193,6 +193,12 @@ export type OrderableAction =
   | 'MOVE_TO_TOP'
   | 'MOVE_UP';
 
+export type PresignedUrlAttributes = {
+  /** Object key in the configured bucket. Must be unique; uploading to an existing key replaces the object. */
+  file_key: string;
+  file_type: string;
+};
+
 export type ProductionFileAttributes = {
   description?: string | null | undefined;
   file_content_length?: number | null | undefined;
@@ -609,6 +615,13 @@ export type RemoveArtworkFromTagMutationVariables = Exact<{
 
 
 export type RemoveArtworkFromTagMutation = { remove_artwork_from_tag: { tag: { description: string | null, id: string, slug: string, title: string, state: State, visibility: VisibilityEnum, display_prices: boolean, artworks: Array<{ id: string, slug: string, title: string, state: State, year: number, position: number }> } } | null };
+
+export type PrepareUploadsQueryVariables = Exact<{
+  uploads: Array<PresignedUrlAttributes> | PresignedUrlAttributes;
+}>;
+
+
+export type PrepareUploadsQuery = { prepare_uploads: Array<{ file_key: string, upload_url: string, public_url: string, method: string, headers: Record<string, string>, expires_at: string }> };
 
 export class TypedDocumentString<TResult, TVariables>
   extends String
@@ -2098,3 +2111,15 @@ fragment TagDetail on Tag {
     ...ArtworkList
   }
 }`) as unknown as TypedDocumentString<RemoveArtworkFromTagMutation, RemoveArtworkFromTagMutationVariables>;
+export const PrepareUploadsDocument = new TypedDocumentString(`
+    query PrepareUploads($uploads: [PresignedUrlAttributes!]!) {
+  prepare_uploads(uploads: $uploads) {
+    file_key
+    upload_url
+    public_url
+    method
+    headers
+    expires_at
+  }
+}
+    `) as unknown as TypedDocumentString<PrepareUploadsQuery, PrepareUploadsQueryVariables>;

@@ -464,6 +464,9 @@ type GenerateTokenMutationPayload {
 """An ISO 8601-encoded date"""
 scalar ISO8601Date
 
+"""An ISO 8601-encoded datetime"""
+scalar ISO8601DateTime
+
 """An image"""
 type Image {
   description: String
@@ -488,6 +491,9 @@ input ImageAttributes {
   url: String!
   width: Int
 }
+
+"""Represents untyped JSON"""
+scalar JSON
 
 enum Kind {
   CANONICAL
@@ -638,7 +644,26 @@ enum OrderableAction {
   MOVE_UP
 }
 
+"""
+A presigned single-object PUT. Callers must use unique keys to avoid replacing existing objects.
+"""
+type PreparedUpload {
+  expires_at: ISO8601DateTime!
+  file_key: String!
+
+  """
+  Headers that must be sent with the signed request, including Content-Type and any required ACL or Cache-Control headers
+  """
+  headers: JSON!
+  method: String!
+  public_url: String!
+  upload_url: String!
+}
+
 input PresignedUrlAttributes {
+  """
+  Object key in the configured bucket. Must be unique; uploading to an existing key replaces the object.
+  """
   file_key: String!
   file_type: String!
 }
@@ -687,7 +712,12 @@ type Query {
 
   """An exhibition"""
   exhibition(id: ID!): Exhibition!
-  exhibitions(state: [State]): [Exhibition!]!
+  exhibitions(kind: ExhibitionKind, state: [State]): [Exhibition!]!
+
+  """
+  Presigns PUT uploads to the configured bucket without uploading bytes or creating records. Callers must use unique keys to avoid replacing existing objects.
+  """
+  prepare_uploads(uploads: [PresignedUrlAttributes!]!): [PreparedUpload!]!
   presigned_upload_urls(uploads: [PresignedUrlAttributes!]!): [String!]!
 
   """System status"""

@@ -23,6 +23,11 @@ type CachedToken = {
 let cache: CachedToken | undefined;
 let loginInFlight: Promise<string> | undefined;
 
+export function resetAuthCache(): void {
+  cache = undefined;
+  loginInFlight = undefined;
+}
+
 export class GraphQLErrorResponse extends Error {
   readonly codes: string[];
 
@@ -45,6 +50,13 @@ export class GraphQLClient {
     variables: TVariables,
   ): Promise<TResult> {
     return this.request<TResult>(document.toString(), variables, { auth: false });
+  }
+
+  async authenticatedQuery<TResult, TVariables>(
+    document: TypedDocumentString<TResult, TVariables>,
+    variables: TVariables,
+  ): Promise<TResult> {
+    return this.request<TResult>(document.toString(), variables, { auth: true });
   }
 
   async mutate<TResult, TVariables>(
