@@ -331,40 +331,70 @@ type Dimensions {
 
 """An edition"""
 type Edition {
+  asking: EditionMoney
   collector: String
+  component_title: String
+  cost: EditionMoney
   display_price: Float
   display_price_currency: Currency
+  edition_label: String
   id: String!
+  inventory_aliases: [String!]!
   inventory_number: String
   is_attributable: Boolean!
   location: String
   notes: String
+  offer: EditionMoney
   price: Float
   price_currency: Currency
   production_cost: Float
   production_cost_currency: Currency
+  public_credit: String
   sold_date(format: String = null, relative: Boolean = null): String
+  sold_for: EditionMoney
   sold_price: Float
   sold_price_currency: Currency
   state: EditionState!
+  variant_url: String
 }
 
 input EditionAttributes {
+  asking: EditionMoneyInput
   attributable: Boolean = false
   collector: String
+  component_title: String
+  cost: EditionMoneyInput
   display_price: Int
   display_price_currency: Currency
+  edition_label: String
+  inventory_aliases: [String!]
   inventory_number: String
   location: String
   notes: String
+  offer: EditionMoneyInput
   price: Int
   price_currency: Currency
   production_cost: Int
   production_cost_currency: Currency
+  public_credit: String
   sold_date: ISO8601Date
+  sold_for: EditionMoneyInput
   sold_price: Int
   sold_price_currency: Currency
   state: EditionState = AVAILABLE
+  variant_url: String
+}
+
+type EditionMoney {
+  amount: String!
+
+  """Older records can lack a currency"""
+  currency: Currency
+}
+
+input EditionMoneyInput {
+  amount: String!
+  currency: Currency!
 }
 
 enum EditionState {
@@ -958,21 +988,30 @@ input UpdateAttachmentAttributes {
 }
 
 input UpdateEditionAttributes {
-  attributable: Boolean = false
+  asking: EditionMoneyInput
+  attributable: Boolean
   collector: String
+  component_title: String
+  cost: EditionMoneyInput
   display_price: Int
   display_price_currency: Currency
+  edition_label: String
+  inventory_aliases: [String!]
   inventory_number: String
   location: String
   notes: String
+  offer: EditionMoneyInput
   price: Int
   price_currency: Currency
   production_cost: Int
   production_cost_currency: Currency
+  public_credit: String
   sold_date: ISO8601Date
+  sold_for: EditionMoneyInput
   sold_price: Int
   sold_price_currency: Currency
-  state: EditionState = AVAILABLE
+  state: EditionState
+  variant_url: String
 }
 
 input UpdateEmbedAttributes {
