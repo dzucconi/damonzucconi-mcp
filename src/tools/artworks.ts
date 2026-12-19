@@ -73,7 +73,7 @@ export function registerArtworkTools(server: McpServer, gql: GraphQLClient): voi
     },
     async ({ id }) =>
       runTool(async () => {
-        const data = await gql.query(GetArtworkDocument, { id });
+        const data = await gql.authenticatedQuery(GetArtworkDocument, { id });
         return data.artwork;
       }),
   );

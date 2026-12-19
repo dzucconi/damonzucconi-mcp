@@ -38,7 +38,7 @@ export class GraphQLErrorResponse extends Error {
   }
 
   get unauthenticated(): boolean {
-    return this.codes.includes("UNAUTHENTICATED");
+    return this.codes.includes("UNAUTHENTICATED") || this.codes.includes("UNAUTHORIZED");
   }
 }
 
