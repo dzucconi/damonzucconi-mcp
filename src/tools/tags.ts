@@ -26,7 +26,7 @@ export function registerTagTools(server: McpServer, gql: GraphQLClient): void {
     },
     async ({ state, visibility }) =>
       runTool(async () => {
-        const data = await gql.query(ListTagsDocument, { state, visibility });
+        const data = await gql.authenticatedQuery(ListTagsDocument, { state, visibility });
         return data.tags;
       }),
   );
@@ -43,7 +43,7 @@ export function registerTagTools(server: McpServer, gql: GraphQLClient): void {
     },
     async ({ id }) =>
       runTool(async () => {
-        const data = await gql.query(GetTagDocument, { id });
+        const data = await gql.authenticatedQuery(GetTagDocument, { id });
         return data.tag;
       }),
   );

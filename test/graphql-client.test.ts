@@ -2,7 +2,8 @@ import assert from "node:assert/strict";
 import { afterEach, beforeEach, test } from "node:test";
 import { ListArtworksDocument, PrepareUploadsDocument } from "../src/generated/graphql";
 import { GraphQLClient, GraphQLErrorResponse, resetAuthCache } from "../src/graphql";
-import { env, futureExpiry, jsonResponse, pastExpiry, preparedUpload, recordedFetch } from "./helpers";
+import { createServer } from "../src/server";
+import { registeredTools, env, futureExpiry, jsonResponse, pastExpiry, preparedUpload, recordedFetch } from "./helpers";
 
 const uploads = [{ file_key: "large file.png", file_type: "image/png" }];
 const originalFetch = globalThis.fetch;
@@ -145,3 +146,23 @@ test("query may reuse a cached token but does not refresh it", async () => {
   const artworks = await gql.query(ListArtworksDocument, { state: undefined, query: undefined });
   assert.deepEqual(artworks.artworks, []);
 });
+
+for (const name of ["get_artwork", "list_tags", "get_tag"]) {
+  test(name + " authenticates on a cold start and retries a rejected token once", async () => {
+    let logins = 0;
+    const { calls, fetchImpl } = recordedFetch((call) => {
+      if (call.body.query.includes("generate_token")) {
+        return jsonResponse({ generate_token: { token: "jwt-" + ++logins, expires_at: futureExpiry() } });
+      }
+      if (logins === 1) {
+        return jsonResponse(null, [{ message: "Expired", extensions: { code: "UNAUTHORIZED" } }]);
+      }
+      return jsonResponse({ artwork: { id: "a" }, tags: [], tag: { id: "t" } });
+    });
+    globalThis.fetch = fetchImpl;
+
+    const result = await registeredTools(createServer(env))[name]!.handler({ id: "example" }, {});
+    assert.ok(!result.isError);
+    assert.deepEqual(calls.map((call) => call.authorization), [undefined, "Bearer jwt-1", undefined, "Bearer jwt-2"]);
+  });
+}
