@@ -202,7 +202,21 @@ export const attachmentUpdate = z.object({
   state: StateSchema.optional(),
 }) satisfies z.ZodType<UpdateAttachmentAttributes, UpdateAttachmentAttributes>;
 
+const editionMoney = z.object({
+  amount: z.string().regex(/^\d+(?:\.\d{1,2})?$/),
+  currency: CurrencySchema,
+}).describe("Use this amount and currency pair instead of the corresponding legacy price fields.");
+
 export const editionCreate = z.object({
+  edition_label: z.string().optional(),
+  inventory_aliases: z.array(z.string()).optional(),
+  component_title: z.string().optional(),
+  variant_url: z.string().optional(),
+  public_credit: z.string().optional().describe("Approved display name. Required for new attributable sales."),
+  asking: editionMoney.optional(),
+  offer: editionMoney.optional(),
+  cost: editionMoney.optional(),
+  sold_for: editionMoney.optional(),
   attributable: z.boolean().optional(),
   collector: z.string().optional(),
   inventory_number: z.string().optional(),

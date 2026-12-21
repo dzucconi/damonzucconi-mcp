@@ -101,21 +101,35 @@ export type DeleteTagMutationInput = {
 };
 
 export type EditionAttributes = {
+  asking?: EditionMoneyInput | null | undefined;
   attributable?: boolean | null | undefined;
   collector?: string | null | undefined;
+  component_title?: string | null | undefined;
+  cost?: EditionMoneyInput | null | undefined;
   display_price?: number | null | undefined;
   display_price_currency?: Currency | null | undefined;
+  edition_label?: string | null | undefined;
+  inventory_aliases?: Array<string> | null | undefined;
   inventory_number?: string | null | undefined;
   location?: string | null | undefined;
   notes?: string | null | undefined;
+  offer?: EditionMoneyInput | null | undefined;
   price?: number | null | undefined;
   price_currency?: Currency | null | undefined;
   production_cost?: number | null | undefined;
   production_cost_currency?: Currency | null | undefined;
+  public_credit?: string | null | undefined;
   sold_date?: string | null | undefined;
+  sold_for?: EditionMoneyInput | null | undefined;
   sold_price?: number | null | undefined;
   sold_price_currency?: Currency | null | undefined;
   state?: EditionState | null | undefined;
+  variant_url?: string | null | undefined;
+};
+
+export type EditionMoneyInput = {
+  amount: string;
+  currency: Currency;
 };
 
 export type EditionState =
@@ -319,21 +333,30 @@ export type UpdateAttachmentAttributes = {
 };
 
 export type UpdateEditionAttributes = {
+  asking?: EditionMoneyInput | null | undefined;
   attributable?: boolean | null | undefined;
   collector?: string | null | undefined;
+  component_title?: string | null | undefined;
+  cost?: EditionMoneyInput | null | undefined;
   display_price?: number | null | undefined;
   display_price_currency?: Currency | null | undefined;
+  edition_label?: string | null | undefined;
+  inventory_aliases?: Array<string> | null | undefined;
   inventory_number?: string | null | undefined;
   location?: string | null | undefined;
   notes?: string | null | undefined;
+  offer?: EditionMoneyInput | null | undefined;
   price?: number | null | undefined;
   price_currency?: Currency | null | undefined;
   production_cost?: number | null | undefined;
   production_cost_currency?: Currency | null | undefined;
+  public_credit?: string | null | undefined;
   sold_date?: string | null | undefined;
+  sold_for?: EditionMoneyInput | null | undefined;
   sold_price?: number | null | undefined;
   sold_price_currency?: Currency | null | undefined;
   state?: EditionState | null | undefined;
+  variant_url?: string | null | undefined;
 };
 
 export type UpdateEmbedAttributes = {
@@ -430,21 +453,21 @@ export type GetArtworkQueryVariables = Exact<{
 }>;
 
 
-export type GetArtworkQuery = { artwork: { gloss: string | null, pitch: string | null, material: string | null, duration: string | null, width: number | null, height: number | null, depth: number | null, unit: string | null, description: string | null, intent: ArtworkIntent, src: string | null, collector_byline: string | null, is_sold: boolean, is_available: boolean, is_sold_out: boolean, completeness_score: number, id: string, slug: string, title: string, state: State, year: number, position: number, price: { amount: string, was: string | null } | null, images: Array<{ id: string, title: string | null, url: string, position: number | null, state: State, description: string | null, width: number | null, height: number | null, largest_side_display_size: number | null }>, links: Array<{ id: string, kind: Kind, state: State, title: string, description: string | null, url: string }>, embeds: Array<{ id: string, html: string }>, attachments: Array<{ id: string, state: State, url: string, title: string | null, file_name: string, file_extension: string, file_type: string }>, editions: Array<{ id: string, collector: string | null, inventory_number: string | null, is_attributable: boolean, location: string | null, notes: string | null, price: number | null, price_currency: Currency | null, production_cost: number | null, production_cost_currency: Currency | null, sold_date: string | null, sold_price: number | null, sold_price_currency: Currency | null, state: EditionState, display_price: number | null, display_price_currency: Currency | null }>, production_files: Array<{ id: string, url: string, title: string, description: string | null, state: State, file_name: string, file_content_type: string | null, file_content_length: number | null }> } };
+export type GetArtworkQuery = { artwork: { gloss: string | null, pitch: string | null, material: string | null, duration: string | null, width: number | null, height: number | null, depth: number | null, unit: string | null, description: string | null, intent: ArtworkIntent, src: string | null, collector_byline: string | null, is_sold: boolean, is_available: boolean, is_sold_out: boolean, completeness_score: number, id: string, slug: string, title: string, state: State, year: number, position: number, price: { amount: string, was: string | null } | null, images: Array<{ id: string, title: string | null, url: string, position: number | null, state: State, description: string | null, width: number | null, height: number | null, largest_side_display_size: number | null }>, links: Array<{ id: string, kind: Kind, state: State, title: string, description: string | null, url: string }>, embeds: Array<{ id: string, html: string }>, attachments: Array<{ id: string, state: State, url: string, title: string | null, file_name: string, file_extension: string, file_type: string }>, editions: Array<{ id: string, collector: string | null, inventory_number: string | null, inventory_aliases: Array<string>, edition_label: string | null, component_title: string | null, variant_url: string | null, public_credit: string | null, is_attributable: boolean, location: string | null, notes: string | null, price: number | null, price_currency: Currency | null, production_cost: number | null, production_cost_currency: Currency | null, sold_date: string | null, sold_price: number | null, sold_price_currency: Currency | null, state: EditionState, display_price: number | null, display_price_currency: Currency | null, asking: { amount: string, currency: Currency | null } | null, offer: { amount: string, currency: Currency | null } | null, cost: { amount: string, currency: Currency | null } | null, sold_for: { amount: string, currency: Currency | null } | null }>, production_files: Array<{ id: string, url: string, title: string, description: string | null, state: State, file_name: string, file_content_type: string | null, file_content_length: number | null }> } };
 
 export type CreateArtworkMutationVariables = Exact<{
   input: AddArtworkMutationInput;
 }>;
 
 
-export type CreateArtworkMutation = { add_artwork: { artwork: { gloss: string | null, pitch: string | null, material: string | null, duration: string | null, width: number | null, height: number | null, depth: number | null, unit: string | null, description: string | null, intent: ArtworkIntent, src: string | null, collector_byline: string | null, is_sold: boolean, is_available: boolean, is_sold_out: boolean, completeness_score: number, id: string, slug: string, title: string, state: State, year: number, position: number, price: { amount: string, was: string | null } | null, images: Array<{ id: string, title: string | null, url: string, position: number | null, state: State, description: string | null, width: number | null, height: number | null, largest_side_display_size: number | null }>, links: Array<{ id: string, kind: Kind, state: State, title: string, description: string | null, url: string }>, embeds: Array<{ id: string, html: string }>, attachments: Array<{ id: string, state: State, url: string, title: string | null, file_name: string, file_extension: string, file_type: string }>, editions: Array<{ id: string, collector: string | null, inventory_number: string | null, is_attributable: boolean, location: string | null, notes: string | null, price: number | null, price_currency: Currency | null, production_cost: number | null, production_cost_currency: Currency | null, sold_date: string | null, sold_price: number | null, sold_price_currency: Currency | null, state: EditionState, display_price: number | null, display_price_currency: Currency | null }>, production_files: Array<{ id: string, url: string, title: string, description: string | null, state: State, file_name: string, file_content_type: string | null, file_content_length: number | null }> } } | null };
+export type CreateArtworkMutation = { add_artwork: { artwork: { gloss: string | null, pitch: string | null, material: string | null, duration: string | null, width: number | null, height: number | null, depth: number | null, unit: string | null, description: string | null, intent: ArtworkIntent, src: string | null, collector_byline: string | null, is_sold: boolean, is_available: boolean, is_sold_out: boolean, completeness_score: number, id: string, slug: string, title: string, state: State, year: number, position: number, price: { amount: string, was: string | null } | null, images: Array<{ id: string, title: string | null, url: string, position: number | null, state: State, description: string | null, width: number | null, height: number | null, largest_side_display_size: number | null }>, links: Array<{ id: string, kind: Kind, state: State, title: string, description: string | null, url: string }>, embeds: Array<{ id: string, html: string }>, attachments: Array<{ id: string, state: State, url: string, title: string | null, file_name: string, file_extension: string, file_type: string }>, editions: Array<{ id: string, collector: string | null, inventory_number: string | null, inventory_aliases: Array<string>, edition_label: string | null, component_title: string | null, variant_url: string | null, public_credit: string | null, is_attributable: boolean, location: string | null, notes: string | null, price: number | null, price_currency: Currency | null, production_cost: number | null, production_cost_currency: Currency | null, sold_date: string | null, sold_price: number | null, sold_price_currency: Currency | null, state: EditionState, display_price: number | null, display_price_currency: Currency | null, asking: { amount: string, currency: Currency | null } | null, offer: { amount: string, currency: Currency | null } | null, cost: { amount: string, currency: Currency | null } | null, sold_for: { amount: string, currency: Currency | null } | null }>, production_files: Array<{ id: string, url: string, title: string, description: string | null, state: State, file_name: string, file_content_type: string | null, file_content_length: number | null }> } } | null };
 
 export type UpdateArtworkMutationVariables = Exact<{
   input: UpdateArtworkMutationInput;
 }>;
 
 
-export type UpdateArtworkMutation = { update_artwork: { artwork: { gloss: string | null, pitch: string | null, material: string | null, duration: string | null, width: number | null, height: number | null, depth: number | null, unit: string | null, description: string | null, intent: ArtworkIntent, src: string | null, collector_byline: string | null, is_sold: boolean, is_available: boolean, is_sold_out: boolean, completeness_score: number, id: string, slug: string, title: string, state: State, year: number, position: number, price: { amount: string, was: string | null } | null, images: Array<{ id: string, title: string | null, url: string, position: number | null, state: State, description: string | null, width: number | null, height: number | null, largest_side_display_size: number | null }>, links: Array<{ id: string, kind: Kind, state: State, title: string, description: string | null, url: string }>, embeds: Array<{ id: string, html: string }>, attachments: Array<{ id: string, state: State, url: string, title: string | null, file_name: string, file_extension: string, file_type: string }>, editions: Array<{ id: string, collector: string | null, inventory_number: string | null, is_attributable: boolean, location: string | null, notes: string | null, price: number | null, price_currency: Currency | null, production_cost: number | null, production_cost_currency: Currency | null, sold_date: string | null, sold_price: number | null, sold_price_currency: Currency | null, state: EditionState, display_price: number | null, display_price_currency: Currency | null }>, production_files: Array<{ id: string, url: string, title: string, description: string | null, state: State, file_name: string, file_content_type: string | null, file_content_length: number | null }> } } | null };
+export type UpdateArtworkMutation = { update_artwork: { artwork: { gloss: string | null, pitch: string | null, material: string | null, duration: string | null, width: number | null, height: number | null, depth: number | null, unit: string | null, description: string | null, intent: ArtworkIntent, src: string | null, collector_byline: string | null, is_sold: boolean, is_available: boolean, is_sold_out: boolean, completeness_score: number, id: string, slug: string, title: string, state: State, year: number, position: number, price: { amount: string, was: string | null } | null, images: Array<{ id: string, title: string | null, url: string, position: number | null, state: State, description: string | null, width: number | null, height: number | null, largest_side_display_size: number | null }>, links: Array<{ id: string, kind: Kind, state: State, title: string, description: string | null, url: string }>, embeds: Array<{ id: string, html: string }>, attachments: Array<{ id: string, state: State, url: string, title: string | null, file_name: string, file_extension: string, file_type: string }>, editions: Array<{ id: string, collector: string | null, inventory_number: string | null, inventory_aliases: Array<string>, edition_label: string | null, component_title: string | null, variant_url: string | null, public_credit: string | null, is_attributable: boolean, location: string | null, notes: string | null, price: number | null, price_currency: Currency | null, production_cost: number | null, production_cost_currency: Currency | null, sold_date: string | null, sold_price: number | null, sold_price_currency: Currency | null, state: EditionState, display_price: number | null, display_price_currency: Currency | null, asking: { amount: string, currency: Currency | null } | null, offer: { amount: string, currency: Currency | null } | null, cost: { amount: string, currency: Currency | null } | null, sold_for: { amount: string, currency: Currency | null } | null }>, production_files: Array<{ id: string, url: string, title: string, description: string | null, state: State, file_name: string, file_content_type: string | null, file_content_length: number | null }> } } | null };
 
 export type ReorderArtworkMutationVariables = Exact<{
   input: ReorderArtworkMutationInput;
@@ -458,21 +481,21 @@ export type AddArtworkEntityMutationVariables = Exact<{
 }>;
 
 
-export type AddArtworkEntityMutation = { add_artwork_entity: { artwork: { gloss: string | null, pitch: string | null, material: string | null, duration: string | null, width: number | null, height: number | null, depth: number | null, unit: string | null, description: string | null, intent: ArtworkIntent, src: string | null, collector_byline: string | null, is_sold: boolean, is_available: boolean, is_sold_out: boolean, completeness_score: number, id: string, slug: string, title: string, state: State, year: number, position: number, price: { amount: string, was: string | null } | null, images: Array<{ id: string, title: string | null, url: string, position: number | null, state: State, description: string | null, width: number | null, height: number | null, largest_side_display_size: number | null }>, links: Array<{ id: string, kind: Kind, state: State, title: string, description: string | null, url: string }>, embeds: Array<{ id: string, html: string }>, attachments: Array<{ id: string, state: State, url: string, title: string | null, file_name: string, file_extension: string, file_type: string }>, editions: Array<{ id: string, collector: string | null, inventory_number: string | null, is_attributable: boolean, location: string | null, notes: string | null, price: number | null, price_currency: Currency | null, production_cost: number | null, production_cost_currency: Currency | null, sold_date: string | null, sold_price: number | null, sold_price_currency: Currency | null, state: EditionState, display_price: number | null, display_price_currency: Currency | null }>, production_files: Array<{ id: string, url: string, title: string, description: string | null, state: State, file_name: string, file_content_type: string | null, file_content_length: number | null }> } } | null };
+export type AddArtworkEntityMutation = { add_artwork_entity: { artwork: { gloss: string | null, pitch: string | null, material: string | null, duration: string | null, width: number | null, height: number | null, depth: number | null, unit: string | null, description: string | null, intent: ArtworkIntent, src: string | null, collector_byline: string | null, is_sold: boolean, is_available: boolean, is_sold_out: boolean, completeness_score: number, id: string, slug: string, title: string, state: State, year: number, position: number, price: { amount: string, was: string | null } | null, images: Array<{ id: string, title: string | null, url: string, position: number | null, state: State, description: string | null, width: number | null, height: number | null, largest_side_display_size: number | null }>, links: Array<{ id: string, kind: Kind, state: State, title: string, description: string | null, url: string }>, embeds: Array<{ id: string, html: string }>, attachments: Array<{ id: string, state: State, url: string, title: string | null, file_name: string, file_extension: string, file_type: string }>, editions: Array<{ id: string, collector: string | null, inventory_number: string | null, inventory_aliases: Array<string>, edition_label: string | null, component_title: string | null, variant_url: string | null, public_credit: string | null, is_attributable: boolean, location: string | null, notes: string | null, price: number | null, price_currency: Currency | null, production_cost: number | null, production_cost_currency: Currency | null, sold_date: string | null, sold_price: number | null, sold_price_currency: Currency | null, state: EditionState, display_price: number | null, display_price_currency: Currency | null, asking: { amount: string, currency: Currency | null } | null, offer: { amount: string, currency: Currency | null } | null, cost: { amount: string, currency: Currency | null } | null, sold_for: { amount: string, currency: Currency | null } | null }>, production_files: Array<{ id: string, url: string, title: string, description: string | null, state: State, file_name: string, file_content_type: string | null, file_content_length: number | null }> } } | null };
 
 export type UpdateArtworkEntityMutationVariables = Exact<{
   input: UpdateArtworkEntityMutationInput;
 }>;
 
 
-export type UpdateArtworkEntityMutation = { update_artwork_entity: { artwork: { gloss: string | null, pitch: string | null, material: string | null, duration: string | null, width: number | null, height: number | null, depth: number | null, unit: string | null, description: string | null, intent: ArtworkIntent, src: string | null, collector_byline: string | null, is_sold: boolean, is_available: boolean, is_sold_out: boolean, completeness_score: number, id: string, slug: string, title: string, state: State, year: number, position: number, price: { amount: string, was: string | null } | null, images: Array<{ id: string, title: string | null, url: string, position: number | null, state: State, description: string | null, width: number | null, height: number | null, largest_side_display_size: number | null }>, links: Array<{ id: string, kind: Kind, state: State, title: string, description: string | null, url: string }>, embeds: Array<{ id: string, html: string }>, attachments: Array<{ id: string, state: State, url: string, title: string | null, file_name: string, file_extension: string, file_type: string }>, editions: Array<{ id: string, collector: string | null, inventory_number: string | null, is_attributable: boolean, location: string | null, notes: string | null, price: number | null, price_currency: Currency | null, production_cost: number | null, production_cost_currency: Currency | null, sold_date: string | null, sold_price: number | null, sold_price_currency: Currency | null, state: EditionState, display_price: number | null, display_price_currency: Currency | null }>, production_files: Array<{ id: string, url: string, title: string, description: string | null, state: State, file_name: string, file_content_type: string | null, file_content_length: number | null }> } } | null };
+export type UpdateArtworkEntityMutation = { update_artwork_entity: { artwork: { gloss: string | null, pitch: string | null, material: string | null, duration: string | null, width: number | null, height: number | null, depth: number | null, unit: string | null, description: string | null, intent: ArtworkIntent, src: string | null, collector_byline: string | null, is_sold: boolean, is_available: boolean, is_sold_out: boolean, completeness_score: number, id: string, slug: string, title: string, state: State, year: number, position: number, price: { amount: string, was: string | null } | null, images: Array<{ id: string, title: string | null, url: string, position: number | null, state: State, description: string | null, width: number | null, height: number | null, largest_side_display_size: number | null }>, links: Array<{ id: string, kind: Kind, state: State, title: string, description: string | null, url: string }>, embeds: Array<{ id: string, html: string }>, attachments: Array<{ id: string, state: State, url: string, title: string | null, file_name: string, file_extension: string, file_type: string }>, editions: Array<{ id: string, collector: string | null, inventory_number: string | null, inventory_aliases: Array<string>, edition_label: string | null, component_title: string | null, variant_url: string | null, public_credit: string | null, is_attributable: boolean, location: string | null, notes: string | null, price: number | null, price_currency: Currency | null, production_cost: number | null, production_cost_currency: Currency | null, sold_date: string | null, sold_price: number | null, sold_price_currency: Currency | null, state: EditionState, display_price: number | null, display_price_currency: Currency | null, asking: { amount: string, currency: Currency | null } | null, offer: { amount: string, currency: Currency | null } | null, cost: { amount: string, currency: Currency | null } | null, sold_for: { amount: string, currency: Currency | null } | null }>, production_files: Array<{ id: string, url: string, title: string, description: string | null, state: State, file_name: string, file_content_type: string | null, file_content_length: number | null }> } } | null };
 
 export type RemoveArtworkEntityMutationVariables = Exact<{
   input: RemoveArtworkEntityMutationInput;
 }>;
 
 
-export type RemoveArtworkEntityMutation = { remove_artwork_entity: { artwork: { gloss: string | null, pitch: string | null, material: string | null, duration: string | null, width: number | null, height: number | null, depth: number | null, unit: string | null, description: string | null, intent: ArtworkIntent, src: string | null, collector_byline: string | null, is_sold: boolean, is_available: boolean, is_sold_out: boolean, completeness_score: number, id: string, slug: string, title: string, state: State, year: number, position: number, price: { amount: string, was: string | null } | null, images: Array<{ id: string, title: string | null, url: string, position: number | null, state: State, description: string | null, width: number | null, height: number | null, largest_side_display_size: number | null }>, links: Array<{ id: string, kind: Kind, state: State, title: string, description: string | null, url: string }>, embeds: Array<{ id: string, html: string }>, attachments: Array<{ id: string, state: State, url: string, title: string | null, file_name: string, file_extension: string, file_type: string }>, editions: Array<{ id: string, collector: string | null, inventory_number: string | null, is_attributable: boolean, location: string | null, notes: string | null, price: number | null, price_currency: Currency | null, production_cost: number | null, production_cost_currency: Currency | null, sold_date: string | null, sold_price: number | null, sold_price_currency: Currency | null, state: EditionState, display_price: number | null, display_price_currency: Currency | null }>, production_files: Array<{ id: string, url: string, title: string, description: string | null, state: State, file_name: string, file_content_type: string | null, file_content_length: number | null }> } } | null };
+export type RemoveArtworkEntityMutation = { remove_artwork_entity: { artwork: { gloss: string | null, pitch: string | null, material: string | null, duration: string | null, width: number | null, height: number | null, depth: number | null, unit: string | null, description: string | null, intent: ArtworkIntent, src: string | null, collector_byline: string | null, is_sold: boolean, is_available: boolean, is_sold_out: boolean, completeness_score: number, id: string, slug: string, title: string, state: State, year: number, position: number, price: { amount: string, was: string | null } | null, images: Array<{ id: string, title: string | null, url: string, position: number | null, state: State, description: string | null, width: number | null, height: number | null, largest_side_display_size: number | null }>, links: Array<{ id: string, kind: Kind, state: State, title: string, description: string | null, url: string }>, embeds: Array<{ id: string, html: string }>, attachments: Array<{ id: string, state: State, url: string, title: string | null, file_name: string, file_extension: string, file_type: string }>, editions: Array<{ id: string, collector: string | null, inventory_number: string | null, inventory_aliases: Array<string>, edition_label: string | null, component_title: string | null, variant_url: string | null, public_credit: string | null, is_attributable: boolean, location: string | null, notes: string | null, price: number | null, price_currency: Currency | null, production_cost: number | null, production_cost_currency: Currency | null, sold_date: string | null, sold_price: number | null, sold_price_currency: Currency | null, state: EditionState, display_price: number | null, display_price_currency: Currency | null, asking: { amount: string, currency: Currency | null } | null, offer: { amount: string, currency: Currency | null } | null, cost: { amount: string, currency: Currency | null } | null, sold_for: { amount: string, currency: Currency | null } | null }>, production_files: Array<{ id: string, url: string, title: string, description: string | null, state: State, file_name: string, file_content_type: string | null, file_content_length: number | null }> } } | null };
 
 export type GenerateTokenMutationVariables = Exact<{
   input: GenerateTokenMutationInput;
@@ -543,13 +566,13 @@ export type EmbedFieldsFragment = { id: string, html: string };
 
 export type AttachmentFieldsFragment = { id: string, state: State, url: string, title: string | null, file_name: string, file_extension: string, file_type: string };
 
-export type EditionFieldsFragment = { id: string, collector: string | null, inventory_number: string | null, is_attributable: boolean, location: string | null, notes: string | null, price: number | null, price_currency: Currency | null, production_cost: number | null, production_cost_currency: Currency | null, sold_date: string | null, sold_price: number | null, sold_price_currency: Currency | null, state: EditionState, display_price: number | null, display_price_currency: Currency | null };
+export type EditionFieldsFragment = { id: string, collector: string | null, inventory_number: string | null, inventory_aliases: Array<string>, edition_label: string | null, component_title: string | null, variant_url: string | null, public_credit: string | null, is_attributable: boolean, location: string | null, notes: string | null, price: number | null, price_currency: Currency | null, production_cost: number | null, production_cost_currency: Currency | null, sold_date: string | null, sold_price: number | null, sold_price_currency: Currency | null, state: EditionState, display_price: number | null, display_price_currency: Currency | null, asking: { amount: string, currency: Currency | null } | null, offer: { amount: string, currency: Currency | null } | null, cost: { amount: string, currency: Currency | null } | null, sold_for: { amount: string, currency: Currency | null } | null };
 
 export type ProductionFileFieldsFragment = { id: string, url: string, title: string, description: string | null, state: State, file_name: string, file_content_type: string | null, file_content_length: number | null };
 
 export type ArtworkListFragment = { id: string, slug: string, title: string, state: State, year: number, position: number };
 
-export type ArtworkDetailFragment = { gloss: string | null, pitch: string | null, material: string | null, duration: string | null, width: number | null, height: number | null, depth: number | null, unit: string | null, description: string | null, intent: ArtworkIntent, src: string | null, collector_byline: string | null, is_sold: boolean, is_available: boolean, is_sold_out: boolean, completeness_score: number, id: string, slug: string, title: string, state: State, year: number, position: number, price: { amount: string, was: string | null } | null, images: Array<{ id: string, title: string | null, url: string, position: number | null, state: State, description: string | null, width: number | null, height: number | null, largest_side_display_size: number | null }>, links: Array<{ id: string, kind: Kind, state: State, title: string, description: string | null, url: string }>, embeds: Array<{ id: string, html: string }>, attachments: Array<{ id: string, state: State, url: string, title: string | null, file_name: string, file_extension: string, file_type: string }>, editions: Array<{ id: string, collector: string | null, inventory_number: string | null, is_attributable: boolean, location: string | null, notes: string | null, price: number | null, price_currency: Currency | null, production_cost: number | null, production_cost_currency: Currency | null, sold_date: string | null, sold_price: number | null, sold_price_currency: Currency | null, state: EditionState, display_price: number | null, display_price_currency: Currency | null }>, production_files: Array<{ id: string, url: string, title: string, description: string | null, state: State, file_name: string, file_content_type: string | null, file_content_length: number | null }> };
+export type ArtworkDetailFragment = { gloss: string | null, pitch: string | null, material: string | null, duration: string | null, width: number | null, height: number | null, depth: number | null, unit: string | null, description: string | null, intent: ArtworkIntent, src: string | null, collector_byline: string | null, is_sold: boolean, is_available: boolean, is_sold_out: boolean, completeness_score: number, id: string, slug: string, title: string, state: State, year: number, position: number, price: { amount: string, was: string | null } | null, images: Array<{ id: string, title: string | null, url: string, position: number | null, state: State, description: string | null, width: number | null, height: number | null, largest_side_display_size: number | null }>, links: Array<{ id: string, kind: Kind, state: State, title: string, description: string | null, url: string }>, embeds: Array<{ id: string, html: string }>, attachments: Array<{ id: string, state: State, url: string, title: string | null, file_name: string, file_extension: string, file_type: string }>, editions: Array<{ id: string, collector: string | null, inventory_number: string | null, inventory_aliases: Array<string>, edition_label: string | null, component_title: string | null, variant_url: string | null, public_credit: string | null, is_attributable: boolean, location: string | null, notes: string | null, price: number | null, price_currency: Currency | null, production_cost: number | null, production_cost_currency: Currency | null, sold_date: string | null, sold_price: number | null, sold_price_currency: Currency | null, state: EditionState, display_price: number | null, display_price_currency: Currency | null, asking: { amount: string, currency: Currency | null } | null, offer: { amount: string, currency: Currency | null } | null, cost: { amount: string, currency: Currency | null } | null, sold_for: { amount: string, currency: Currency | null } | null }>, production_files: Array<{ id: string, url: string, title: string, description: string | null, state: State, file_name: string, file_content_type: string | null, file_content_length: number | null }> };
 
 export type ExhibitionListFragment = { id: string, slug: string, title: string, state: State, kind: ExhibitionKind, venue: string | null, city: string | null, country: string | null, start_date: string | null, end_date: string | null, year: number | null };
 
@@ -696,6 +719,27 @@ export const EditionFieldsFragmentDoc = new TypedDocumentString(`
   id
   collector
   inventory_number
+  inventory_aliases
+  edition_label
+  component_title
+  variant_url
+  public_credit
+  asking {
+    amount
+    currency
+  }
+  offer {
+    amount
+    currency
+  }
+  cost {
+    amount
+    currency
+  }
+  sold_for {
+    amount
+    currency
+  }
   is_attributable
   location
   notes
@@ -801,6 +845,27 @@ fragment EditionFields on Edition {
   id
   collector
   inventory_number
+  inventory_aliases
+  edition_label
+  component_title
+  variant_url
+  public_credit
+  asking {
+    amount
+    currency
+  }
+  offer {
+    amount
+    currency
+  }
+  cost {
+    amount
+    currency
+  }
+  sold_for {
+    amount
+    currency
+  }
   is_attributable
   location
   notes
@@ -971,6 +1036,27 @@ fragment EditionFields on Edition {
   id
   collector
   inventory_number
+  inventory_aliases
+  edition_label
+  component_title
+  variant_url
+  public_credit
+  asking {
+    amount
+    currency
+  }
+  offer {
+    amount
+    currency
+  }
+  cost {
+    amount
+    currency
+  }
+  sold_for {
+    amount
+    currency
+  }
   is_attributable
   location
   notes
@@ -1088,6 +1174,27 @@ fragment EditionFields on Edition {
   id
   collector
   inventory_number
+  inventory_aliases
+  edition_label
+  component_title
+  variant_url
+  public_credit
+  asking {
+    amount
+    currency
+  }
+  offer {
+    amount
+    currency
+  }
+  cost {
+    amount
+    currency
+  }
+  sold_for {
+    amount
+    currency
+  }
   is_attributable
   location
   notes
@@ -1205,6 +1312,27 @@ fragment EditionFields on Edition {
   id
   collector
   inventory_number
+  inventory_aliases
+  edition_label
+  component_title
+  variant_url
+  public_credit
+  asking {
+    amount
+    currency
+  }
+  offer {
+    amount
+    currency
+  }
+  cost {
+    amount
+    currency
+  }
+  sold_for {
+    amount
+    currency
+  }
   is_attributable
   location
   notes
@@ -1338,6 +1466,27 @@ fragment EditionFields on Edition {
   id
   collector
   inventory_number
+  inventory_aliases
+  edition_label
+  component_title
+  variant_url
+  public_credit
+  asking {
+    amount
+    currency
+  }
+  offer {
+    amount
+    currency
+  }
+  cost {
+    amount
+    currency
+  }
+  sold_for {
+    amount
+    currency
+  }
   is_attributable
   location
   notes
@@ -1455,6 +1604,27 @@ fragment EditionFields on Edition {
   id
   collector
   inventory_number
+  inventory_aliases
+  edition_label
+  component_title
+  variant_url
+  public_credit
+  asking {
+    amount
+    currency
+  }
+  offer {
+    amount
+    currency
+  }
+  cost {
+    amount
+    currency
+  }
+  sold_for {
+    amount
+    currency
+  }
   is_attributable
   location
   notes
@@ -1572,6 +1742,27 @@ fragment EditionFields on Edition {
   id
   collector
   inventory_number
+  inventory_aliases
+  edition_label
+  component_title
+  variant_url
+  public_credit
+  asking {
+    amount
+    currency
+  }
+  offer {
+    amount
+    currency
+  }
+  cost {
+    amount
+    currency
+  }
+  sold_for {
+    amount
+    currency
+  }
   is_attributable
   location
   notes

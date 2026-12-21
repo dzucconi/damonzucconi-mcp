@@ -38,6 +38,15 @@ fragment EditionFields on Edition {
   id
   collector
   inventory_number
+  inventory_aliases
+  edition_label
+  component_title
+  variant_url
+  public_credit
+  asking { amount currency }
+  offer { amount currency }
+  cost { amount currency }
+  sold_for { amount currency }
   is_attributable
   location
   notes
